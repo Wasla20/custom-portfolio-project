@@ -28,7 +28,7 @@ const BlogPost: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="flex justify-center items-center min-h-screen bg-dark-bg">
+      <div className="flex justify-center items-center min-h-screen bg-light-bg dark:bg-dark-bg">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-500"></div>
       </div>
     );
@@ -36,9 +36,9 @@ const BlogPost: React.FC = () => {
 
   if (!post) {
     return (
-      <div className="min-h-screen bg-dark-bg flex items-center justify-center">
+      <div className="min-h-screen bg-light-bg dark:bg-dark-bg flex items-center justify-center">
         <div className="text-center">
-          <h2 className="text-2xl font-bold text-white mb-4">Post not found</h2>
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Post not found</h2>
           <button
             onClick={() => navigate('/blog')}
             className="text-primary-500 hover:text-primary-400"
@@ -51,7 +51,7 @@ const BlogPost: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-dark-bg py-12">
+    <div className="min-h-screen bg-light-bg dark:bg-dark-bg py-12 transition-colors duration-200">
       <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Back Button */}
         <button
@@ -63,9 +63,9 @@ const BlogPost: React.FC = () => {
         </button>
 
         {/* Post Header */}
-        <div className="bg-dark-card rounded-lg border border-dark-border overflow-hidden mb-8">
+        <div className="bg-light-card dark:bg-dark-card rounded-lg border border-light-border dark:border-dark-border overflow-hidden mb-8 transition-colors">
           {/* Featured Image */}
-          <div className="h-64 md:h-96 bg-gradient-to-br from-primary-500/20 to-primary-600/20 border-b border-dark-border flex items-center justify-center">
+          <div className="h-64 md:h-96 bg-gradient-to-br from-primary-500/20 to-primary-600/20 border-b border-light-border dark:border-dark-border flex items-center justify-center">
             <div className="text-6xl">📝</div>
           </div>
 
@@ -81,12 +81,12 @@ const BlogPost: React.FC = () => {
             )}
 
             {/* Title */}
-            <h1 className="text-3xl md:text-4xl font-bold text-white mb-4">
+            <h1 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
               {post.title}
             </h1>
 
             {/* Meta Information */}
-            <div className="flex items-center gap-4 text-gray-400 mb-8 pb-8 border-b border-dark-border">
+            <div className="flex items-center gap-4 text-gray-600 dark:text-gray-400 mb-8 pb-8 border-b border-light-border dark:border-dark-border">
               <div className="flex items-center gap-2">
                 <Calendar size={18} />
                 <span>
@@ -101,7 +101,7 @@ const BlogPost: React.FC = () => {
 
             {/* Post Content */}
             <div className="prose prose-lg max-w-none">
-              <div className="whitespace-pre-line text-gray-300 leading-relaxed">
+              <div className="whitespace-pre-line text-gray-700 dark:text-gray-300 leading-relaxed">
                 {post.content}
               </div>
             </div>

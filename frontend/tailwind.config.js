@@ -3,6 +3,7 @@ module.exports = {
   content: [
     "./src/**/*.{js,jsx,ts,tsx}",
   ],
+  darkMode: 'class',
   theme: {
     extend: {
       colors: {
@@ -22,6 +23,11 @@ module.exports = {
           bg: '#0a0a0a',
           card: '#1a1a1a',
           border: '#2a2a2a',
+        },
+        light: {
+          bg: '#ffffff',
+          card: '#f8f9fa',
+          border: '#e9ecef',
         },
       },
       fontFamily: {

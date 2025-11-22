@@ -28,7 +28,7 @@ const ProjectDetail: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="flex justify-center items-center min-h-screen bg-dark-bg">
+      <div className="flex justify-center items-center min-h-screen bg-light-bg dark:bg-dark-bg">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-500"></div>
       </div>
     );
@@ -36,9 +36,9 @@ const ProjectDetail: React.FC = () => {
 
   if (!project) {
     return (
-      <div className="min-h-screen bg-dark-bg flex items-center justify-center">
+      <div className="min-h-screen bg-light-bg dark:bg-dark-bg flex items-center justify-center transition-colors duration-200">
         <div className="text-center">
-          <h2 className="text-2xl font-bold text-white mb-4">Project not found</h2>
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Project not found</h2>
           <button
             onClick={() => navigate('/projects')}
             className="text-primary-500 hover:text-primary-400"
@@ -51,7 +51,7 @@ const ProjectDetail: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-dark-bg py-12">
+    <div className="min-h-screen bg-light-bg dark:bg-dark-bg py-12 transition-colors duration-200">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Back Button */}
         <button
@@ -63,15 +63,15 @@ const ProjectDetail: React.FC = () => {
         </button>
 
         {/* Project Header */}
-        <div className="bg-dark-card rounded-lg border border-dark-border overflow-hidden mb-8">
+        <div className="bg-light-card dark:bg-dark-card rounded-lg border border-light-border dark:border-dark-border overflow-hidden mb-8 transition-colors">
           {/* Project Image */}
-          <div className="h-64 md:h-96 bg-gradient-to-br from-primary-500/20 to-primary-600/20 border-b border-dark-border flex items-center justify-center">
+          <div className="h-64 md:h-96 bg-gradient-to-br from-primary-500/20 to-primary-600/20 border-b border-light-border dark:border-dark-border flex items-center justify-center">
             <div className="text-6xl">🚀</div>
           </div>
 
           <div className="p-8">
             <div className="flex items-start justify-between mb-4">
-              <h1 className="text-3xl md:text-4xl font-bold text-white">
+              <h1 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white">
                 {project.title}
               </h1>
               {project.featured && (
@@ -81,7 +81,7 @@ const ProjectDetail: React.FC = () => {
               )}
             </div>
 
-            <div className="flex items-center gap-2 text-gray-400 mb-6">
+            <div className="flex items-center gap-2 text-gray-600 dark:text-gray-400 mb-6">
               <Calendar size={16} />
               <span className="text-sm">
                 {new Date(project.createdAt).toLocaleDateString('en-US', {
@@ -94,14 +94,14 @@ const ProjectDetail: React.FC = () => {
 
             {/* Description */}
             <div className="prose max-w-none mb-8">
-              <p className="text-gray-300 text-lg leading-relaxed">
+              <p className="text-gray-700 dark:text-gray-300 text-lg leading-relaxed">
                 {project.description}
               </p>
             </div>
 
             {/* Tech Stack */}
             <div className="mb-8">
-              <h3 className="text-xl font-semibold text-white mb-4">
+              <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">
                 Technologies Used
               </h3>
               <div className="flex flex-wrap gap-3">
@@ -123,7 +123,7 @@ const ProjectDetail: React.FC = () => {
                   href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 bg-dark-bg border border-dark-border text-white px-6 py-3 rounded-lg hover:bg-dark-card hover:border-primary-500/50 transition-colors"
+                  className="flex items-center gap-2 bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border text-gray-900 dark:text-white px-6 py-3 rounded-lg hover:bg-light-card dark:hover:bg-dark-card hover:border-primary-500/50 transition-colors"
                 >
                   <Github size={20} />
                   View on GitHub
